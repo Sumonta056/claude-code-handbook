@@ -1,0 +1,230 @@
+# Page 1
+
+### Scenario: Claude Code for Continuous Integration
+
+***
+
+### Question 16 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your CI pipeline runs the Claude Code CLI (in `--print` mode) using CLAUDE.md to provide project context for code review, and developers generally find the reviews substantive. However, they report that integrating findings into the workflow is difficult—Claude outputs narrative paragraphs that must be manually copied into PR comments. The team wants to automatically post each finding as a separate inline PR comment at the relevant place in code, which requires structured data with file path, line number, severity level, and suggested fix. Which approach is most effective?
+
+**Which approach is most effective?**
+
+* A) Add an “Output Format for Review” section to CLAUDE.md with examples of structured findings so Claude learns the expected format from project context.
+* B) Use the CLI flags `--output-format json` and `--json-schema` to enforce structured findings, then parse the output to post inline comments via the GitHub API. **\[CORRECT]**
+* C) Include explicit formatting instructions in the review prompt requiring each finding to follow a parseable template like `[FILE:path] [LINE:n] [SEVERITY:level] ...`.
+* D) Keep narrative review format but add a summarization step that uses Claude to generate a structured JSON summary of findings.
+
+**Why B:** Using `--output-format json` with `--json-schema` enforces structured output at the CLI level, guaranteeing well-formed JSON with the required fields (file path, line number, severity, suggested fix) that can be reliably parsed and posted as inline PR comments via the GitHub API. It leverages built-in CLI capabilities designed specifically for structured output.
+
+***
+
+### Question 17 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your team uses Claude Code for generating code suggestions, but you notice a pattern: non-obvious issues—performance optimizations that break edge cases, cleanups that unexpectedly change behavior—are only caught when another team member reviews the PR. Claude’s reasoning during generation shows it considered these cases but concluded its approach was correct. Which approach directly addresses the root cause of this self-check limitation?
+
+**Which approach directly addresses the root cause?**
+
+* A) Run a second independent instance of Claude Code to review the changes without access to the generator’s reasoning. **\[CORRECT]**
+* B) Enable extended thinking mode for the generation stage to allow more thorough deliberation before producing suggestions.
+* C) Add explicit self-review instructions to the generation prompt asking Claude to critique its own suggestions before finalizing output.
+* D) Include full test files and documentation in prompt context so Claude better understands expected behavior during generation.
+
+**Why A:** A second independent Claude Code instance without access to the generator’s reasoning directly addresses the root cause by avoiding confirmation bias. This “fresh eyes” perspective mirrors human peer review, where another reviewer catches issues the author rationalized.
+
+***
+
+### Question 18 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your code review component is iterative: Claude analyzes the changed file, then may request related files (imports, base classes, tests) via tool calls to understand context before providing final feedback. Your application defines a tool that lets Claude request file contents; Claude calls the tool, gets results, and continues analysis. You’re evaluating batch processing to reduce API cost. What is the primary technical limitation when considering batch processing for this workflow?
+
+**What is the primary technical limitation?**
+
+* A) Batch processing does not include correlation IDs to map outputs back to input requests.
+* B) The asynchronous model cannot execute tools mid-request and return results for Claude to continue analysis. **\[CORRECT]**
+* C) The Batch API does not support tool definitions in request parameters.
+* D) The batch processing latency of up to 24 hours is too slow for pull request feedback, although the workflow would otherwise function.
+
+**Why B:** A “fire-and-forget” asynchronous Batch API model has no mechanism to intercept a tool call during a request, execute the tool, and return results for Claude to continue analysis. This is fundamentally incompatible with iterative tool-calling workflows that require multiple tool request/response rounds within a single logical interaction.
+
+***
+
+### Question 19 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your CI/CD system runs three Claude-based analyses: (1) fast style checks on every PR that block merging until completion, (2) comprehensive weekly security audits of the entire codebase, and (3) nightly test-case generation for recently changed modules. The Message Batches API offers 50% savings but processing can take up to 24 hours. You want to optimize API cost while maintaining an acceptable developer experience. Which combination correctly matches each task to an API approach?
+
+**Which combination is correct?**
+
+* A) Use the Message Batches API for all three tasks to maximize 50% savings, configuring the pipeline to poll for batch completion.
+* B) Use synchronous calls for PR style checks; use the Message Batches API for weekly security audits and nightly test generation. **\[CORRECT]**
+* C) Use synchronous calls for all three tasks for consistent response times, relying on prompt caching to reduce costs across workloads.
+* D) Use synchronous calls for PR style checks and nightly test generation; use the Message Batches API only for weekly security audits.
+
+**Why B:** PR style checks block developers and require immediate responses via synchronous calls, while weekly security audits and nightly test generation are scheduled tasks with flexible deadlines that can tolerate up to a 24-hour batch window—capturing 50% savings for both.
+
+***
+
+### Question 20 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your automated reviews find real issues, but developers report the feedback is not actionable. Findings include phrases like “complex ticket routing logic” or “potential null pointer” without specifying what exactly to change. When you add detailed instructions like “always include concrete fix suggestions,” the model still produces inconsistent output—sometimes detailed, sometimes vague. Which prompting technique most reliably produces consistently actionable feedback?
+
+**Which prompting technique is most reliable?**
+
+* A) Further refine instructions with more explicit requirements for each part of the feedback format (location, issue, severity, proposed fix).
+* B) Expand the context window to include more surrounding codebase so the model has enough information to propose concrete fixes.
+* C) Implement a two-pass approach where one prompt identifies issues and a second generates fixes, allowing specialization.
+* D) Add 3–4 few-shot examples showing the exact required format: identified issue, location in code, concrete fix suggestion. **\[CORRECT]**
+
+**Why D:** Few-shot examples are the most effective technique for achieving consistent output format when instructions alone produce variable results. Providing 3–4 examples that show the exact desired structure (issue, location, concrete fix) gives the model a concrete pattern to follow, which is more reliable than abstract instructions.
+
+***
+
+### Question 21 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your CI pipeline includes two Claude-based code review modes: a pre-merge-commit hook that blocks PR merge until completion, and a “deep analysis” that runs overnight, polls for batch completion, and posts detailed suggestions to the PR. You want to reduce API cost using the Message Batches API, which offers 50% savings but requires polling and can take up to 24 hours. Which mode should use batch processing?
+
+**Which mode should use batch processing?**
+
+* A) Only the pre-merge-commit hook.
+* B) Only the deep analysis. **\[CORRECT]**
+* C) Both modes.
+* D) Neither mode.
+
+**Why B:** Deep analysis is an ideal candidate for batch processing because it already runs overnight, tolerates delay, and uses a polling model before publishing results—matching the asynchronous, polling-based architecture of the Message Batches API while capturing 50% savings.
+
+***
+
+### Question 22 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your automated review analyzes comments and docstrings. The current prompt instructs Claude to “check that comments are accurate and up to date.” Findings often flag acceptable patterns (TODO markers, simple descriptions) while missing comments describing behavior the code no longer implements. What change addresses the root cause of this inconsistent analysis?
+
+**What change addresses the root cause?**
+
+* A) Include `git blame` data so Claude can identify comments that predate recent code changes.
+* B) Add few-shot examples of misleading comments to help the model recognize similar patterns in the codebase.
+* C) Filter TODO, FIXME, and descriptive comment patterns before analysis to reduce noise.
+* D) Specify explicit criteria: flag comments only when the behavior they claim contradicts the code’s actual behavior. **\[CORRECT]**
+
+**Why D:** Explicit criteria—flagging comments only when claimed behavior contradicts actual code behavior—directly addresses the root cause by replacing a vague instruction with a precise definition of what constitutes a problem. This reduces false positives on acceptable patterns and misses of truly misleading comments.
+
+***
+
+### Question 23 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your automated code review system shows inconsistent severity ratings—similar issues like null pointer risks are rated “critical” in some PRs but only “medium” in others. Developer surveys show growing distrust—many start dismissing findings without reading because “half are wrong.” High-false-positive categories erode trust in accurate categories. Which approach best restores developer trust while improving the system?
+
+**Which approach best restores developer trust?**
+
+* A) Temporarily disable high-false-positive categories (style, naming, documentation) and keep only high-precision categories while improving prompts. **\[CORRECT]**
+* B) Keep all categories enabled but display confidence scores with each finding so developers can decide what to investigate.
+* C) Keep all categories enabled and add few-shot examples to improve accuracy for each category over the next few weeks.
+* D) Apply a uniform strictness reduction across all categories to bring the overall false-positive rate down.
+
+**Why A:** Temporarily disabling high-false-positive categories immediately stops trust erosion by removing noisy findings that cause developers to dismiss everything, while preserving value from high-precision categories like security and correctness. It also creates space to improve prompts for problematic categories before re-enabling them.
+
+***
+
+### Question 24 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your automated review generates test-case suggestions for each PR. Reviewing a PR that adds course completion tracking, Claude suggests 10 test cases, but developer feedback shows that 6 duplicate scenarios already covered by the existing test suite. What change most effectively reduces duplicate suggestions?
+
+**What change is most effective?**
+
+* A) Include the existing test file in context so Claude can determine what scenarios are already covered. **\[CORRECT]**
+* B) Reduce the requested number of suggestions from 10 to 5, assuming Claude prioritizes the most valuable cases first.
+* C) Add instructions directing Claude to focus exclusively on edge cases and error conditions rather than success paths.
+* D) Implement post-processing that filters suggestions whose descriptions match existing test names via keyword overlap.
+
+**Why A:** Including the existing test file fixes the root cause of duplication: Claude can only avoid suggesting already-covered scenarios if it knows what tests already exist. This gives Claude the information needed to propose genuinely new, valuable tests.
+
+***
+
+### Question 25 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** After an initial automated review identifies 12 findings, a developer pushes new commits to address issues. Re-running review produces 8 findings, but developers report that 5 duplicate previous comments on code that was already fixed in the new commits. What is the most effective way to eliminate this redundant feedback while maintaining thoroughness?
+
+**What is the most effective way to eliminate redundant feedback?**
+
+* A) Run review only when the PR is created and in the final pre-merge state, skipping intermediate commits.
+* B) Add a post-processing filter that removes findings that match previous ones by file paths and issue descriptions before posting comments.
+* C) Restrict review scope to files changed in the most recent push, excluding files from earlier commits.
+* D) Include previous review findings in context and instruct Claude to report only new or still-unresolved issues. **\[CORRECT]**
+
+**Why D:** Including prior review findings in context lets Claude distinguish new problems from those already addressed in recent commits. This preserves review thoroughness while using Claude’s reasoning to avoid redundant feedback on fixed code.
+
+***
+
+### Question 26 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your pipeline script runs `claude "Analyze this pull request for security issues"`, but the job hangs indefinitely. Logs show Claude Code is waiting for interactive input. What is the correct approach to run Claude Code in an automated pipeline?
+
+**What is the correct approach?**
+
+* A) Add a `--batch` flag: `claude --batch "Analyze this pull request for security issues"`.
+* B) Add the `-p` flag: `claude -p "Analyze this pull request for security issues"`. **\[CORRECT]**
+* C) Redirect stdin from `/dev/null`: `claude "Analyze this pull request for security issues" < /dev/null`.
+* D) Set the environment variable `CLAUDE_HEADLESS=true` before running the command.
+
+**Why B:** The `-p` (or `--print`) flag is the documented way to run Claude Code non-interactively. It processes the prompt, prints the result to stdout, and exits without waiting for user input—ideal for CI/CD pipelines.
+
+***
+
+### Question 27 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** A pull request changes 14 files in an inventory tracking module. A single-pass review that analyzes all files together produces inconsistent results: detailed feedback on some files but shallow comments on others, missed obvious bugs, and contradictory feedback (a pattern is flagged in one file but identical code is approved in another file in the same PR). How should you restructure the review?
+
+**How should you restructure the review?**
+
+* A) Run three independent full-PR review passes and flag only issues that appear in at least two of the three runs.
+* B) Split into focused passes: review each file individually for local issues, then run a separate integration-oriented pass to examine cross-file data flows. **\[CORRECT]**
+* C) Require developers to split large PRs into smaller submissions of 3–4 files before running automated review.
+* D) Switch to a larger model with a bigger context window so it can pay sufficient attention to all 14 files in one pass.
+
+**Why B:** Focused per-file passes address the root cause—attention dilution—by ensuring consistent depth and reliable local issue detection. A separate integration-oriented pass then covers cross-file concerns such as dependency and data-flow interactions.
+
+***
+
+### Question 28 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your automated code review averages 15 findings per pull request, and developers report a 40% false-positive rate. The bottleneck is investigation time: developers must click into each finding to read Claude’s rationale before deciding whether to fix or dismiss it. Your CLAUDE.md already contains comprehensive rules for acceptable patterns, and stakeholders rejected any approach that filters findings before developers see them. What change best addresses investigation time?
+
+**What change best addresses investigation time?**
+
+* A) Require Claude to include its rationale and confidence estimate directly in each finding. **\[CORRECT]**
+* B) Add a post-processor that analyzes finding patterns and automatically suppresses those that match historical false-positive signatures.
+* C) Categorize findings as “blocking issues” vs “suggestions,” with different review requirements by level.
+* D) Configure Claude to show only high-confidence findings, filtering uncertain flags before developers see them.
+
+**Why A:** Including rationale and confidence directly in each finding reduces investigation time by letting developers quickly triage without opening each finding. It satisfies the “no filtering” constraint because all findings remain visible while accelerating developer decision-making.
+
+***
+
+### Question 29 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Analysis of your automated code review shows large differences in false-positive rates by finding category: security/correctness findings have 8% false positives, performance findings 18%, style/naming findings 52%, and documentation findings 48%. Developer surveys show growing distrust—many start dismissing findings without reading because “half are wrong.” High-false-positive categories erode trust in accurate categories. Which approach best restores developer trust while improving the system?
+
+**Which approach best restores developer trust?**
+
+* A) Temporarily disable high-false-positive categories (style, naming, documentation) and keep only high-precision categories while improving prompts. **\[CORRECT]**
+* B) Keep all categories enabled but display confidence scores with each finding so developers can decide what to investigate.
+* C) Keep all categories enabled and add few-shot examples to improve accuracy for each category over the next few weeks.
+* D) Apply a uniform strictness reduction across all categories to bring the overall false-positive rate down.
+
+**Why A:** Temporarily disabling high-false-positive categories immediately stops trust erosion by removing noisy findings that cause developers to dismiss everything, while preserving value from high-precision categories like security and correctness. It also creates space to improve prompts for problematic categories before re-enabling them.
+
+***
+
+### Question 30 (Scenario: Claude Code for Continuous Integration)
+
+**Situation:** Your team wants to reduce API costs for automated analysis. Currently, synchronous Claude calls support two workflows: (1) a blocking pre-merge check that must complete before developers can merge, and (2) a technical debt report generated overnight for review the next morning. Your manager proposes moving both to the Message Batches API to save 50%. How should you evaluate this proposal?
+
+**How should you evaluate this proposal?**
+
+* A) Move both to batch processing with fallback to synchronous calls if batches take too long.
+* B) Move both workflows to batch processing with status polling to verify completion.
+* C) Use batch processing only for technical debt reports; keep synchronous calls for pre-merge checks. **\[CORRECT]**
+* D) Keep synchronous calls for both workflows to avoid issues with batch result ordering.
+
+**Why C:** Message Batches API processing can take up to 24 hours with no latency SLA, which is acceptable for overnight technical debt reports but unacceptable for blocking pre-merge checks where developers wait. This matches each workflow to the right API based on latency requirements.
+
+***

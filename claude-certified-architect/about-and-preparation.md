@@ -22,6 +22,7 @@ Claude Certified Architect (CCA) is a certification program designed to validate
 * [https://claudecertificationguide.com/learn](https://claudecertificationguide.com/learn)
 * [https://github.com/paullarionov/claude-certified-architect/blob/main/guide\_en.md](https://github.com/paullarionov/claude-certified-architect/blob/main/guide_en.md)
 * [https://github.com/anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks)
+* [https://jacinthpaul.github.io/Claude-Certified-Architect/](https://jacinthpaul.github.io/Claude-Certified-Architect/)
 
 ***
 
