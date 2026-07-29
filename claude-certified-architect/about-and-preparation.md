@@ -6,26 +6,6 @@ Claude Certified Architect (CCA) is a certification program designed to validate
 
 > Exam Link : [https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification)
 
-###
-
-
-
-### Courses
-
-* [https://anthropic.skilljar.com/](https://anthropic.skilljar.com/)
-* [https://www.udemy.com/course/claude-certified/ ](https://www.udemy.com/course/claude-certified/)(Do only if needed, as it is paid)
-
-### Learning Resources & Materials
-
-* [Claude Certified Architect - Full Course](https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRIn2fU5Ac2lEdJxNf)
-* [Claude Certified Architect Foundation Exam Guide](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf)
-* [https://claudecertificationguide.com/learn](https://claudecertificationguide.com/learn)
-* [https://github.com/paullarionov/claude-certified-architect/blob/main/guide\_en.md](https://github.com/paullarionov/claude-certified-architect/blob/main/guide_en.md)
-* [https://github.com/anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks)
-* [https://jacinthpaul.github.io/Claude-Certified-Architect/](https://jacinthpaul.github.io/Claude-Certified-Architect/)
-
-***
-
 {% stepper %}
 {% step %}
 #### Pre-condition :thumbsup:
@@ -41,17 +21,35 @@ Claude Certified Architect (CCA) is a certification program designed to validate
 * [Claude Certified Architect Exam (CCA-F) Complete Study Guide – Pass in 2026](https://www.youtube.com/watch?v=of9PPnuBedU)
 * [Ultimate Anthropic CCA Exam Guide](https://docs.google.com/document/d/1hLyE4mp82v5kj950e9kvbYp0Iz1c9HYjnuTN6Lt4JZk/edit?tab=t.0)
   * You can only take this exam once every 6 months
-  * Must do this course:&#x20;
-    * [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action)
-    * [Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol)&#x20;
-    * [Introduction to Agent Skills](https://anthropic.skilljar.com/introduction-to-agent-skills)
-    * [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
   *   Adopt this concept :thumbsup:
 
       <pre data-overflow="wrap"><code>Read the official PDF guide carefully and take notes. This is the single highest-value document. Memorize the terminology verbatim — stop_reason, tool_use, end_turn, isError, errorCategory, isRetryable, fork_session, PostToolUse hooks, tool_choice, Message Batches API, .mcp.json vs ~/.claude.json, CLAUDE.md hierarchy, .claude/rules / commands / skills.
       </code></pre>
 * [The AI Certification That Will Make You Irreplaceable | Claude Certified Architect - Full Breakdown](https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRIn2fU5Ac2lEdJxNf)
 * [https://github.com/paullarionov/claude-certified-architect/blob/main/guide\_en.md](https://github.com/paullarionov/claude-certified-architect/blob/main/guide_en.md) (Must)
+{% endstep %}
+
+{% step %}
+### Must do Claude Courses&#x20;
+
+* [https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api) (MUST)
+* [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action)
+* [Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol)&#x20;
+* [Introduction to Agent Skills](https://anthropic.skilljar.com/introduction-to-agent-skills)
+
+Optional :&#x20;
+
+* [https://anthropic.skilljar.com/](https://anthropic.skilljar.com/)
+* [https://www.udemy.com/course/claude-certified/ ](https://www.udemy.com/course/claude-certified/)(Do only if needed, as it is paid)
+{% endstep %}
+
+{% step %}
+### Learning Resources & Materials
+
+* [Claude Certified Architect - Full Course](https://www.youtube.com/playlist?list=PLviC8AFqAj5A9MHkRIn2fU5Ac2lEdJxNf)
+* [Claude Certified Architect Foundation Exam Guide](https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf)
+* [https://claudecertificationguide.com/learn](https://claudecertificationguide.com/learn)
+* [https://jacinthpaul.github.io/Claude-Certified-Architect/](https://jacinthpaul.github.io/Claude-Certified-Architect/)
 {% endstep %}
 
 {% step %}
@@ -68,10 +66,8 @@ Claude Certified Architect (CCA) is a certification program designed to validate
 
 * [https://www.nostudy.org/claude-certified-architect-foundations-proxy-exam/](https://www.nostudy.org/claude-certified-architect-foundations-proxy-exam/)
 * [https://tutorialsdojo.com/cca-f-claude-certified-architect-foundations-study-guide/](https://tutorialsdojo.com/cca-f-claude-certified-architect-foundations-study-guide/)
-*
+* [https://github.com/anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks)
 
 {% file src="../.gitbook/assets/The Architect's Playbook.pdf" %}
-
-
 {% endstep %}
 {% endstepper %}
